@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Made in Mozambique</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* --- Reset Básico e Variáveis de Cor --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-red: #D93848;
+            --primary-blue: #1D4ED8;
+            --primary-green: #16A34A;
+            --dark-bg: #1E202B;
+            --light-bg: #F9FAFB;
+            --white: #ffffff;
+            --text-dark: #111827;
+            --text-light: #6B7280;
+            --border-color: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- Cabeçalho e Navegação --- */
+        .header {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            font-family: 'Poppins', cursive;
+            text-decoration: none;
+            flex-shrink: 0;
+            z-index: 1101;
+            transition: font-size 0.3s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .lang-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .lang-selector a {
+            text-decoration: none;
+            color: var(--text-light);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-selector a.active {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+
+        .lang-selector a:not(.active):hover {
+            color: var(--primary-red);
+        }
+
+        .lang-separator {
+            color: var(--text-light);
+            font-weight: 400;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            z-index: 1101;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-header { padding: 0.75rem 1.5rem; font-size: 0.9rem; }
+        .btn-green { background-color: var(--primary-green); color: var(--white); }
+        .btn-red { background-color: var(--primary-red); color: var(--white); }
+        .btn-blue { background-color: var(--primary-blue); color: var(--white); }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .btn-green:hover { background-color: #15803d; }
+        .btn-full { width: 100%; padding: 0.75rem 1.5rem; font-size: 1rem; }
+        
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://artofsafari.travel/wp-content/uploads/2017/09/BANNER_Stock_Mozambique_Quirimbas_JustinFox.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 8rem 0;
+            color: var(--white);
+        }
+        .hero-content { max-width: 600px; }
+        .hero h1 { font-size: 3.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+        .hero h1 .highlight { color: var(--primary-red); }
+        .hero p { font-size: 1.125rem; margin-bottom: 2.5rem; max-width: 500px; }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-hero-primary, .btn-hero-secondary { padding: 0.75rem 1.5rem; font-size: 1rem; }
+        .btn-hero-primary { background-color: var(--primary-red); color: var(--white); }
+        .btn-hero-secondary { background-color: transparent; color: var(--white); border: 2px solid var(--white); }
+        
+        /* Secção de Registo Online */
+        #registo {
+            padding: 5rem 0;
+            background-color: var(--light-bg);
+        }
+        .registo-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .registo-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .registo-header h2::before {
+            content: '';
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+        }
+        .registo-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+        }
+        .form-candidatura h3, .info-funcionamento h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .form-candidatura p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: #ccc;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .info-funcionamento {
+            padding: 2rem;
+            background: var(--light-bg);
+            border-radius: 12px;
+        }
+        .info-funcionamento ol {
+            list-style-position: inside;
+            padding-left: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .info-funcionamento li { color: var(--text-dark); }
+        .prazo-medio {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #e8e8e8;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* --- Secções Gerais --- */
+        .section { padding: 6rem 0; }
+        .section-light { background-color: var(--light-bg); }
+        .section-title { text-align: center; margin-bottom: 4rem; }
+        .section-title h2 { font-size: 2.5rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem; }
+        .section-title p { font-size: 1.125rem; color: var(--text-light); max-width: 600px; margin: 0 auto; }
+
+        #sobre .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        #sobre .about-text { grid-column: 1 / 2; grid-row: 1 / 2; }
+        #sobre .about-image { grid-column: 2 / 3; grid-row: 1 / 2; }
+        #sobre .about-text h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.2; }
+        #sobre .about-text .intro { font-size: 1rem; color: var(--text-light); margin-bottom: 2.5rem; }
+        #sobre .features-list { list-style: none; display: flex; flex-direction: column; gap: 2rem; }
+        #sobre .feature-item { display: flex; align-items: flex-start; gap: 1.5rem; }
+        #sobre .feature-icon i { font-size: 2rem; color: var(--primary-red); margin-top: 5px; }
+        #sobre .feature-text h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; }
+        #sobre .feature-text p { color: var(--text-light); font-size: 0.95rem; }
+        #sobre .about-image img { width: 100%; border-radius: 12px; }
+
+        #acesso-rapido .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+        .access-card { background-color: var(--white); padding: 2rem; border: 1px solid var(--border-color); border-radius: 12px; transition: all 0.3s ease; }
+        .access-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); border-color: var(--primary-red); }
+        .access-card .icon { font-size: 2rem; margin-bottom: 1rem; }
+        .access-card .icon-red { color: var(--primary-red); }
+        .access-card .icon-green { color: var(--primary-green); }
+        .access-card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .access-card p { color: var(--text-light); margin-bottom: 1.5rem; }
+        .access-card a { color: var(--primary-red); text-decoration: none; font-weight: 600; }
+
+        #selos .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; align-items: stretch; }
+        .seal-card { background-color: var(--white); padding: 2.5rem 2rem; border: 1px solid var(--border-color); border-radius: 12px; text-align: center; transition: all 0.3s ease; display: flex; flex-direction: column; }
+        .seal-card.recommended { border-color: var(--primary-red); border-width: 2px; position: relative; transform: scale(1.05); }
+        .recommended-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--primary-red); color: white; padding: 0.25rem 1rem; border-radius: 20px; font-size: 0.875rem; font-weight: 600; }
+        .seal-card .icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .seal-card .icon-green { color: var(--primary-green); }
+        .seal-card .icon-red { color: var(--primary-red); }
+        .seal-card .icon-blue { color: var(--primary-blue); }
+        .seal-card h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; }
+        .seal-card .description { color: var(--text-light); margin-bottom: 2rem; flex-grow: 1; }
+        .seal-card ul { list-style: none; text-align: left; margin-bottom: 2.5rem; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-light); }
+        .seal-card ul li::before { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: var(--primary-green); margin-right: 0.75rem; }
+        .seal-card .btn-full { margin-top: auto; }
+
+        #vantagens .vantagens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center; }
+        .vantagem-item .icon { font-size: 3rem; color: var(--primary-red); margin-bottom: 1.5rem; }
+        .vantagem-item h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .vantagem-item p { color: var(--text-light); }
+
+        #empresas .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .company-card { background-color: var(--white); border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); transition: all 0.3s ease; }
+        .company-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+        .company-card img { width: 100%; height: 220px; object-fit: cover; }
+        .company-card .content { padding: 1.5rem; }
+        .company-card .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+        .company-card h3 { font-size: 1.25rem; }
+        .company-card .tag { font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 20px; color: var(--white); }
+        .tag.green { background-color: var(--primary-green); }
+        .tag.red { background-color: var(--primary-red); }
+        .tag.blue { background-color: var(--primary-blue); }
+        .company-card .description { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1rem; }
+        .company-card .location { color: var(--text-light); font-size: 0.9rem; }
+        .company-card .location i { margin-right: 0.5rem; }
+        .view-all-btn { text-align: center; margin-top: 4rem; }
+        
+        /* --- SECÇÃO: NOTÍCIAS --- */
+        #noticias .noticias-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .noticia-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .noticia-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .noticia-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .noticia-card-content {
+            padding: 1.5rem;
+        }
+        .noticia-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+        }
+        .noticia-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .noticia-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        .noticia-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+        .noticia-card a {
+            color: var(--primary-red);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* --- SECÇÃO: AGENDA DE EVENTOS --- */
+        #agenda {
+            background-color: var(--light-bg);
+        }
+        .agenda-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .event-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+        .event-date {
+            flex-shrink: 0;
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary-red);
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .event-date.online { background-color: var(--primary-green); }
+        .event-date span { font-size: 1.75rem; }
+        .event-details { flex-grow: 1; }
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            gap: 1rem;
+        }
+        .event-header h3 { font-size: 1.2rem; font-weight: 600; }
+        .tag-event {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            color: var(--white);
+            white-space: nowrap;
+        }
+        .tag-event.presencial { background-color: var(--primary-red); }
+        .tag-event.online { background-color: var(--primary-green); }
+        .event-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .event-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            flex-wrap: wrap;
+        }
+        .event-meta span { display: flex; align-items: center; gap: 0.5rem; }
+        .filters-sidebar .filters-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+        .filters-card h4 { font-size: 1.25rem; margin-bottom: 1.5rem; }
+        .filter-group { margin-bottom: 1.5rem; }
+        .filter-group:last-child { margin-bottom: 0; }
+        .filter-group h5 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .filter-group input[type="checkbox"] { margin-right: 0.5rem; accent-color: var(--primary-red); }
+        .filter-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            background-color: white;
+        }
+
+        #testemunhos { background-color: var(--white); }
+        #testemunhos .testimonial-card { max-width: 800px; margin: 0 auto; }
+        #testemunhos .testimonial-card img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 4px solid var(--white); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        #testemunhos .testimonial-card .quote-icon { font-size: 2.5rem; color: var(--primary-red); opacity: 0.5; margin-bottom: 1rem; }
+        #testemunhos .testimonial-text { font-size: 1.25rem; font-style: italic; color: var(--text-dark); line-height: 1.8; margin-bottom: 2rem; }
+        #testemunhos .testimonial-author { font-weight: 600; font-size: 1rem; }
+        #testemunhos .testimonial-author span { display: block; font-weight: 400; color: var(--text-light); font-size: 0.9rem; }
+
+        #cta { padding: 0; margin: 6rem auto; }
+        .cta-container { display: grid; grid-template-columns: 1fr 1fr; background-color: var(--primary-red); color: var(--white); align-items: center; border-radius: 12px; overflow: hidden; }
+        .cta-content { padding: 4rem; }
+        .cta-content h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .cta-content p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 2rem; }
+        .cta-content ul { list-style: none; margin-bottom: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+        .cta-content ul li::before { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; margin-right: 0.75rem; }
+        .cta-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-cta-primary, .btn-cta-secondary { padding: 0.75rem 1.5rem; font-size: 1rem; }
+        .btn-cta-primary { background-color: var(--white); color: var(--primary-red); }
+        .btn-cta-secondary { background-color: transparent; color: var(--white); border: 2px solid var(--white); }
+        .cta-image img { width: 100%; height: 100%; object-fit: cover; }
+        
+        #newsletter { text-align: center; }
+        #newsletter .newsletter-box { max-width: 600px; margin: 0 auto; }
+        #newsletter .newsletter-box h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        #newsletter .newsletter-box p { color: var(--text-light); margin-bottom: 2.5rem; }
+        #newsletter .newsletter-form { display: flex; gap: 0.5rem; background: var(--white); border: 1px solid var(--border-color); border-radius: 12px; padding: 0.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        #newsletter .newsletter-form input { flex-grow: 1; border: none; outline: none; padding: 0 1rem; font-size: 1rem; font-family: 'Poppins', sans-serif; min-width: 100px; background: transparent; }
+        #newsletter .newsletter-box small { display: block; margin-top: 1rem; color: var(--text-light); font-size: 0.875rem; }
+
+        /* --- SECÇÃO: CONTACTO --- */
+        #contacto { background-color: var(--white); }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .contact-form-wrapper .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .contact-form-wrapper .form-group { margin-bottom: 1.5rem; }
+        .contact-form-wrapper label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .contact-form-wrapper input,
+        .contact-form-wrapper select,
+        .contact-form-wrapper textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: var(--white);
+        }
+        .contact-form-wrapper input::placeholder,
+        .contact-form-wrapper textarea::placeholder { color: #ccc; }
+
+        .contact-form-wrapper input:focus,
+        .contact-form-wrapper select:focus,
+        .contact-form-wrapper textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(217, 56, 72, 0.2);
+        }
+        .contact-form-wrapper textarea { resize: vertical; }
+
+        .contact-info-wrapper .contact-info-card {
+            background-color: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            height: 100%;
+        }
+        .contact-info-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .contact-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        .contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .contact-list li i {
+            font-size: 1.25rem;
+            color: var(--primary-red);
+            margin-top: 5px;
+        }
+        .contact-list li strong {
+            display: block;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        .contact-list li p {
+            color: var(--text-light);
+            line-height: 1.5;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .opening-hours p {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        .opening-hours p:last-child { margin-bottom: 0; }
+        .opening-hours p span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .footer { background-color: var(--dark-bg); color: var(--white); padding: 5rem 0 2rem; }
+        .footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; margin-bottom: 4rem; }
+        .footer-section h3.logo-footer { font-size: 1.8rem; font-weight: 700; color: var(--primary-red); margin-bottom: 1rem; }
+        .footer-section p { color: var(--text-light); margin-bottom: 1.5rem; }
+        .social-links { display: flex; gap: 1rem; }
+        .social-links a { color: var(--text-light); font-size: 1.25rem; transition: color 0.3s ease; }
+        .social-links a:hover { color: var(--primary-red); }
+        .footer-section h3 { font-size: 1.25rem; margin-bottom: 1.5rem; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+        .footer-links a { color: var(--text-light); text-decoration: none; transition: color 0.3s ease; }
+        .footer-links a:hover { color: var(--primary-red); }
+        .contact-info p { margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; color: var(--text-light); }
+        .footer-bottom { border-top: 1px solid #374151; padding-top: 2rem; text-align: center; color: var(--text-light); }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Design Responsivo --- */
+        @media (max-width: 1024px) {
+            .logo { font-size: 1.25rem; }
+            .nav-links { gap: 1.5rem; }
+            .nav-links a { font-size: 0.85rem; }
+            #acesso-rapido .grid, #empresas .grid, #noticias .noticias-grid { grid-template-columns: repeat(2, 1fr); }
+            #selos .grid { grid-template-columns: 1fr; gap: 4rem; }
+            .seal-card.recommended { transform: scale(1); }
+            #vantagens .vantagens-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 992px) {
+            .logo { font-size: 1.4rem; }
+            .menu-toggle { display: block; order: 3; }
+            .nav-links {
+                display: flex; flex-direction: column; position: fixed;
+                top: 0; right: -100%; width: 70%; max-width: 320px;
+                height: 100vh; background: var(--white); padding-top: 6rem;
+                align-items: center; gap: 2rem; box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                transition: right 0.4s ease-in-out; z-index: 1050;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 1.1rem; }
+            .nav-actions { margin-left: auto; order: 2; }
+            .hero h1 { font-size: 2.8rem; }
+            #sobre .about-content, #cta .cta-container, #empresas .grid, #noticias .noticias-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+            .registo-container, .agenda-container, .contact-container { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 0.75rem 0; }
+            .navbar { flex-wrap: wrap; }
+            .nav-actions { gap: 1rem; }
+            .hero { padding: 5rem 0; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-buttons { flex-direction: column; }
+            #acesso-rapido .grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+            #sobre .about-text { grid-row: 2 / 3; }
+            #sobre .about-image { grid-row: 1 / 2; }
+            .cta-content { padding: 2.5rem; }
+            .cta-content h2 { font-size: 2rem; }
+            .registo-container { padding: 2rem; }
+            .registo-header h2 { font-size: 2rem; }
+            .contact-form-wrapper .form-row { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 1rem; }
+            .lang-selector { gap: 0.25rem; }
+            .btn { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+            .nav-actions .btn-header { display: none; }
+            .section { padding: 4rem 0; }
+            .section-title h2, #newsletter .newsletter-box h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">MIM</a>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre o Programa</a></li>
+                    <li><a href="#selos">Tipos de Selos</a></li>
+                    <li><a href="#vantagens">Vantagens</a></li>
+                    <li><a href="#registo">Registo</a></li>
+                    <li><a href="#noticias">Notícias</a></li>
+                    <li><a href="#agenda">Agenda</a></li>
+                    <li><a href="#contacto">Contactos</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="lang-selector">
+                        <a href="#" class="active">PT</a>
+                        <span class="lang-separator">|</span>
+                        <a href="#">EN</a>
+                    </div>
+                    <a href="#" class="btn btn-green btn-header">Área Restrita</a>
+                </div>
+
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Promovendo a <span class="highlight">Excelência</span> dos Produtos Nacionais</h1>
+                    <p>Uma plataforma que conecta empresas, consumidores e investidores, fortalecendo a economia moçambicana através da certificação e promoção de produtos de qualidade.</p>
+                    <div class="hero-buttons">
+                        <a href="#registo" class="btn btn-hero-primary">Registar Empresa</a>
+                        <a href="#" class="btn btn-hero-secondary">Explorar Produtos</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="sobre">
+            <div class="container about-content">
+                <div class="about-text fade-in">
+                    <h2>Sobre o Programa Made in Mozambique</h2>
+                    <p class="intro">O programa Made in Mozambique é uma iniciativa estratégica que visa promover e certificar produtos nacionais de alta qualidade, fortalecendo a economia local e aumentando a competitividade das empresas moçambicanas no mercado nacional e internacional.</p>
+                    <ul class="features-list">
+                        <li class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="feature-text">
+                                <h3>Certificação de Qualidade</h3>
+                                <p>Garantimos que os produtos certificados atendem aos mais altos padrões de qualidade e segurança.</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-hands-helping"></i></div>
+                            <div class="feature-text">
+                                <h3>Apoio as Empresas</h3>
+                                <p>Oferecemos suporte técnico e orientação para empresas que desejam obter a certificação.</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-globe-americas"></i></div>
+                            <div class="feature-text">
+                                <h3>Promoção Internacional</h3>
+                                <p>Facilitamos o acesso aos mercados internacionais através de parcerias estratégicas.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="about-image fade-in">
+                    <img src="https://i.imgur.com/1rtga2l.png" alt="Apresentação do programa Made in Mozambique">
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light" id="acesso-rapido">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Acesso Rápido</h2>
+                    <p>Navegue facilmente pelas principais funcionalidades da plataforma</p>
+                </div>
+                <div class="grid">
+                    <div class="access-card fade-in">
+                        <div class="icon icon-red"><i class="fas fa-award"></i></div>
+                        <h3>Certificação</h3>
+                        <p>Obtenha selos de qualidade para os seus produtos</p>
+                        <a href="#">Saiba mais &rarr;</a>
+                    </div>
+                    <div class="access-card fade-in">
+                        <div class="icon icon-green"><i class="fas fa-building"></i></div>
+                        <h3>Empresas</h3>
+                        <p>Descubra empresas certificadas em Moçambique</p>
+                        <a href="#">Explorar &rarr;</a>
+                    </div>
+                    <div class="access-card fade-in">
+                        <div class="icon icon-red"><i class="fas fa-calendar-alt"></i></div>
+                        <h3>Eventos</h3>
+                        <p>Participe em feiras e workshops de negócios</p>
+                        <a href="#agenda">Ver agenda &rarr;</a>
+                    </div>
+                    <div class="access-card fade-in">
+                        <div class="icon icon-green"><i class="fas fa-newspaper"></i></div>
+                        <h3>Notícias</h3>
+                        <p>Mantenha-se atualizado com as últimas novidades</p>
+                        <a href="#noticias">Ler mais &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="selos">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Tipos de Selos de Certificação</h2>
+                    <p>Conheça os diferentes níveis de certificação disponíveis</p>
+                </div>
+                <div class="grid">
+                    <div class="seal-card fade-in">
+                        <div class="icon icon-green"><i class="fas fa-leaf"></i></div>
+                        <h3>Produto Nacional</h3>
+                        <p class="description">Certificação básica para produtos fabricados em Moçambique com matérias-primas locais.</p>
+                        <ul>
+                            <li>Origem nacional verificada</li>
+                            <li>Controlo de qualidade básico</li>
+                            <li>Apoio à comercialização</li>
+                        </ul>
+                        <a href="#" class="btn btn-green btn-full">Solicitar Certificação</a>
+                    </div>
+                    <div class="seal-card recommended fade-in">
+                        <div class="recommended-badge">Recomendado</div>
+                        <div class="icon icon-red"><i class="fas fa-medal"></i></div>
+                        <h3>Qualidade Certificada</h3>
+                        <p class="description">Certificação avançada com rigorosos padrões de qualidade e processos auditados.</p>
+                        <ul>
+                            <li>Auditoria completa de qualidade</li>
+                            <li>Certificação ISO reconhecida</li>
+                            <li>Apoio técnico especializado</li>
+                            <li>Marketing e promoção</li>
+                        </ul>
+                        <a href="#" class="btn btn-red btn-full">Solicitar Certificação</a>
+                    </div>
+                    <div class="seal-card fade-in">
+                        <div class="icon icon-blue"><i class="fas fa-globe"></i></div>
+                        <h3>Exportação</h3>
+                        <p class="description">Certificação premium para produtos destinados aos mercados internacionais.</p>
+                        <ul>
+                            <li>Padrões internacionais</li>
+                            <li>Certificações de exportação</li>
+                            <li>Apoio logístico</li>
+                            <li>Parcerias comerciais</li>
+                        </ul>
+                        <a href="#" class="btn btn-blue btn-full">Solicitar Certificação</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light" id="vantagens">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Por que Aderir ao Programa?</h2>
+                </div>
+                <div class="vantagens-grid">
+                    <div class="vantagem-item fade-in">
+                        <div class="icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Maior Visibilidade</h3>
+                        <p>Aumente a exposição da sua empresa e produtos no mercado nacional e internacional.</p>
+                    </div>
+                    <div class="vantagem-item fade-in">
+                        <div class="icon"><i class="fas fa-medal"></i></div>
+                        <h3>Credibilidade</h3>
+                        <p>Ganhe a confiança dos consumidores com selos de qualidade reconhecidos oficialmente.</p>
+                    </div>
+                    <div class="vantagem-item fade-in">
+                        <div class="icon"><i class="fas fa-handshake-angle"></i></div>
+                        <h3>Novas Oportunidades</h3>
+                        <p>Acesse benefícios, incentivos e conecte-se com potenciais parceiros e investidores.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="empresas">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Empresas em Destaque</h2>
+                    <p>Conheça algumas das empresas certificadas pelo programa</p>
+                </div>
+                <div class="grid">
+                    <div class="company-card fade-in">
+                        <img src="https://www.funtastyc.pt/blogue/wp-content/uploads/2020/06/anacardos-810x456.jpg" alt="Cajus">
+                        <div class="content">
+                            <div class="header">
+                                <h3>AgroMoz Exportações</h3>
+                                <span class="tag green">Certificado</span>
+                            </div>
+                            <p class="description">Especializada na produção e exportação de caju e outros produtos agrícolas de alta qualidade.</p>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Nampula, Moçambique</p>
+                        </div>
+                    </div>
+                    <div class="company-card fade-in">
+                        <img src="https://www.universal-robots.com/media/1833364/102.jpg?width=1000" alt="Fábrica Têxtil">
+                        <div class="content">
+                             <div class="header">
+                                <h3>Têxtil Maputo</h3>
+                                <span class="tag red">Premium</span>
+                            </div>
+                            <p class="description">Líder na produção de têxteis e vestuário com padrões internacionais de qualidade.</p>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Maputo, Moçambique</p>
+                        </div>
+                    </div>
+                    <div class="company-card fade-in">
+                        <img src="https://cdn.ready-market.com.tw/aa42f2c9/Templates/pic/ANKO-solutions-food-factory.jpg?v=7bbf1ad1" alt="Processamento de alimentos">
+                        <div class="content">
+                             <div class="header">
+                                <h3>AlimentosMoz</h3>
+                                <span class="tag blue">Exportação</span>
+                            </div>
+                            <p class="description">Processamento de alimentos com certificação internacional para mercados globais.</p>
+                            <p class="location"><i class="fas fa-map-marker-alt"></i> Beira, Moçambique</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="view-all-btn fade-in">
+                    <a href="#" class="btn btn-red">Ver Todas as Empresas</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="registo">
+            <div class="container">
+                <div class="registo-header">
+                    <h2 class="fade-in">Registo Online & Cadastramento</h2>
+                </div>
+                <div class="registo-container fade-in">
+                    <div class="form-candidatura">
+                        <h3>Formulário de Candidatura</h3>
+                        <p>Preencha para iniciar o processo de adesão ao Selo Made in Mozambique.</p>
+                        <form action="#">
+                            <div class="form-group">
+                                <label for="nome-empresa">Nome da Empresa</label>
+                                <input type="text" id="nome-empresa" name="nome-empresa" placeholder="Ex: AgroMoz, Lda" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nif">NIF / Número de Registo</label>
+                                <input type="text" id="nif" name="nif" placeholder="Ex: 400000000" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Contacto (e-mail)</label>
+                                <input type="email" id="email" name="email" placeholder="empresa@exemplo.co.mz" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="categoria-selo">Categoria de Selo</label>
+                                <select id="categoria-selo" name="categoria-selo">
+                                    <option value="produto-nacional">Produto Nacional</option>
+                                    <option value="qualidade-certificada">Qualidade Certificada</option>
+                                    <option value="exportacao">Exportação</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="descricao-produto">Descrição do Produto/Serviço</label>
+                                <textarea id="descricao-produto" name="descricao-produto" placeholder="Descreva o que a sua empresa produz/oferece." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-green btn-full">Submeter Candidatura</button>
+                        </form>
+                    </div>
+                    <div class="info-funcionamento">
+                        <h3>Como Funciona</h3>
+                        <ol>
+                            <li>Submissão do pedido com documentos.</li>
+                            <li>Avaliação técnica e de qualidade.</li>
+                            <li>Decisão e emissão do selo.</li>
+                            <li>Acompanhamento e renovações periódicas.</li>
+                        </ol>
+                        <div class="prazo-medio">
+                            <i class="fas fa-clock"></i>
+                            <span>Prazo médio: 10-30 dias</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light" id="noticias">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Últimas Notícias</h2>
+                    <p>Acompanhe as novidades e atualizações do programa</p>
+                </div>
+                <div class="noticias-grid">
+                    <div class="noticia-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=2070&auto=format&fit=crop" alt="Pessoas numa conferência">
+                        <div class="noticia-card-content">
+                            <div class="noticia-meta">
+                                <span><i class="fas fa-calendar-alt"></i> 22 Agosto, 2025</span>
+                                <span><i class="fas fa-tag"></i> Eventos</span>
+                            </div>
+                            <h3>Conferência Anual Made in Mozambique 2025</h3>
+                            <p>A maior conferência de negócios do país reunirá empresários e investidores para discutir o futuro da indústria nacional.</p>
+                            <a href="#">Ler mais &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="noticia-card fade-in">
+                        <img src="https://i.imgur.com/5W6Rvon.jpeg" alt="Contentores no porto">
+                        <div class="noticia-card-content">
+                            <div class="noticia-meta">
+                                <span><i class="fas fa-calendar-alt"></i> 20 Agosto, 2025</span>
+                                <span><i class="fas fa-tag"></i> Negócios</span>
+                            </div>
+                            <h3>Exportações de Produtos Certificados Crescem 25%</h3>
+                            <p>Produtos com selo Made in Mozambique registram aumento significativo nas exportações durante o primeiro semestre.</p>
+                            <a href="#">Ler mais &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="noticia-card fade-in">
+                        <img src="https://i.imgur.com/me5pft0.jpeg" alt="Cientista em laboratório">
+                        <div class="noticia-card-content">
+                            <div class="noticia-meta">
+                                <span><i class="fas fa-calendar-alt"></i> 18 Agosto, 2025</span>
+                                <span><i class="fas fa-tag"></i> Certificação</span>
+                            </div>
+                            <h3>Novo Centro de Certificação em Nampula</h3>
+                            <p>Inauguração do novo centro de certificação vai facilitar o processo para empresas da região norte do país.</p>
+                            <a href="#">Ler mais &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="agenda">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Agenda de Eventos</h2>
+                    <p>Confira os próximos eventos e oportunidades de networking</p>
+                </div>
+                <div class="agenda-container">
+                    <div class="events-list">
+                        <div class="event-card fade-in">
+                            <div class="event-date">
+                                <span>25</span>
+                                AGO
+                            </div>
+                            <div class="event-details">
+                                <div class="event-header">
+                                    <h3>Feira Internacional de Maputo</h3>
+                                    <span class="tag-event presencial">Presencial</span>
+                                </div>
+                                <p class="event-description">Maior feira de negócios de Moçambique, reunindo empresas certificadas e potenciais investidores.</p>
+                                <div class="event-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Centro de Convenções de Maputo</span>
+                                    <span><i class="fas fa-clock"></i> 09:00 - 18:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="event-card fade-in">
+                            <div class="event-date online">
+                                <span>28</span>
+                                AGO
+                            </div>
+                            <div class="event-details">
+                                <div class="event-header">
+                                    <h3>Workshop de Exportação</h3>
+                                    <span class="tag-event online">Online</span>
+                                </div>
+                                <p class="event-description">Aprenda sobre processos de exportação e certificações internacionais com especialistas do setor.</p>
+                                <div class="event-meta">
+                                    <span><i class="fas fa-video"></i> Zoom</span>
+                                    <span><i class="fas fa-clock"></i> 14:00 - 16:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="event-card fade-in">
+                            <div class="event-date">
+                                <span>30</span>
+                                AGO
+                            </div>
+                            <div class="event-details">
+                                <div class="event-header">
+                                    <h3>Networking Empresarial</h3>
+                                    <span class="tag-event presencial">Presencial</span>
+                                </div>
+                                <p class="event-description">Encontro entre empresários e investidores para discussão de oportunidades de negócios.</p>
+                                <div class="event-meta">
+                                    <span><i class="fas fa-map-marker-alt"></i> Hotel Polana, Maputo</span>
+                                    <span><i class="fas fa-clock"></i> 18:00 - 21:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="filters-sidebar fade-in">
+                        <div class="filters-card">
+                            <h4>Filtros</h4>
+                            <div class="filter-group">
+                                <h5>Tipo de Evento</h5>
+                                <label><input type="checkbox"> Feiras</label>
+                                <label><input type="checkbox"> Workshops</label>
+                                <label><input type="checkbox"> Networking</label>
+                            </div>
+                            <div class="filter-group">
+                                <h5>Modalidade</h5>
+                                <label><input type="checkbox"> Presencial</label>
+                                <label><input type="checkbox"> Online</label>
+                            </div>
+                            <div class="filter-group">
+                                <h5>Cidade</h5>
+                                <select>
+                                    <option>Todas as cidades</option>
+                                    <option>Maputo</option>
+                                    <option>Beira</option>
+                                    <option>Nampula</option>
+                                </select>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+                <div class="view-all-btn fade-in">
+                    <a href="#" class="btn btn-red">Ver Todos os Eventos</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light" id="testemunhos">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>O Que Dizem as Nossas Empresas</h2>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <img src="https://media.licdn.com/dms/image/v2/D4D0BAQEkTHela4b0uQ/company-logo_200_200/company-logo_200_200/0/1736105240585?e=2147483647&v=beta&t=qvC9Gq7MksFKdGdEUi3aBFwqGop0hHDQHFV-Frz1A-4" alt="Foto de Empresario MZ">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">"Desde que obtivemos o selo Made in Mozambique, as nossas vendas aumentaram 40% e conseguimos aceder a novos mercados de exportação com muito mais facilidade."</p>
+                    <p class="testimonial-author">
+                        Empresario MZ
+                        <span>Director da MIM</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="cta">
+            <div class="container fade-in">
+                <div class="cta-container">
+                    <div class="cta-content">
+                        <h2>Junte-se ao Movimento Made in Mozambique</h2>
+                        <p>Faça parte da maior plataforma de certificação de produtos nacionais e leve a sua empresa para o próximo nível.</p>
+                        <ul>
+                            <li>Processo de certificação simplificado</li>
+                            <li>Apoio técnico especializado</li>
+                            <li>Acesso a mercados nacionais e internacionais</li>
+                        </ul>
+                        <div class="cta-buttons">
+                            <a href="#registo" class="btn btn-cta-primary">Registar Empresa</a>
+                            <a href="#" class="btn btn-cta-secondary">Saber Mais</a>
+                        </div>
+                    </div>
+                    <div class="cta-image">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1769&auto=format&fit=crop" alt="Equipa a colaborar">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light" id="newsletter">
+            <div class="container">
+                <div class="newsletter-box fade-in">
+                    <h2>Newsletter</h2>
+                    <p>Mantenha-se atualizado com as últimas novidades do programa</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Digite o seu email" required>
+                        <button type="submit" class="btn btn-red">Subscrever</button>
+                    </form>
+                    <small>Ao subscrever, concorda com os nossos termos de privacidade.</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contacto">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Entre em Contacto</h2>
+                    <p>Estamos aqui para ajudar e responder às suas questões</p>
+                </div>
+                <div class="contact-container">
+                    <div class="contact-form-wrapper fade-in">
+                        <form action="#">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contact-name">Nome</label>
+                                    <input type="text" id="contact-name" placeholder="Seu nome completo">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-email">Email</label>
+                                    <input type="email" id="contact-email" placeholder="Seu email">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-subject">Assunto</label>
+                                <select id="contact-subject">
+                                    <option>Selecione o assunto</option>
+                                    <option>Informações Gerais</option>
+                                    <option>Suporte Técnico</option>
+                                    <option>Certificação</option>
+                                    <option>Parcerias</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">Mensagem</label>
+                                <textarea id="contact-message" rows="6" placeholder="Sua mensagem"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-red btn-full">Enviar Mensagem</button>
+                        </form>
+                    </div>
+                    <div class="contact-info-wrapper fade-in">
+                        <div class="contact-info-card">
+                            <h4>Informações de Contacto</h4>
+                            <ul class="contact-list">
+                                <li>
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <strong>Endereço</strong>
+                                        <p>Av. 25 de Setembro, 1230<br>Maputo, Moçambique</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <strong>Telefone</strong>
+                                        <p>+258 21 123 456<br>+258 84 123 456</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <strong>Email</strong>
+                                        <p>info@madeinmozambique.mz<br>suporte@madeinmozambique.mz</p>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div class="opening-hours">
+                                <h4>Horário de Atendimento</h4>
+                                <p><span>Segunda a Sexta:</span> 8:00 - 17:00</p>
+                                <p><span>Sábado:</span> 9:00 - 13:00</p>
+                                <p><span>Domingo:</span> Fechado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="logo-footer">Made in Mozambique</h3>
+                    <p>Promovendo a excelência dos produtos nacionais e fortalecendo a economia moçambicana.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Programa</h3>
+                    <ul class="footer-links">
+                        <li><a href="#sobre">Sobre o Programa</a></li>
+                        <li><a href="#selos">Tipos de Selos</a></li>
+                        <li><a href="#vantagens">Vantagens</a></li>
+                        <li><a href="#">Critérios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#registo">Registo Online</a></li>
+                        <li><a href="#noticias">Notícias</a></li>
+                        <li><a href="#agenda">Agenda</a></li>
+                        <li><a href="#">Downloads</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Maputo, Moçambique</p>
+                        <p><i class="fas fa-phone"></i> +258 21 123 456</p>
+                        <p><i class="fas fa-envelope"></i> info@madeinmozambique.mz</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Made in Mozambique. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Funcionalidade do Menu Hambúrguer ---
+            const menuToggle = document.getElementById('menu-toggle');
+            const navLinks = document.getElementById('nav-links');
+            const navLinkItems = navLinks.querySelectorAll('a');
+
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    const icon = menuToggle.querySelector('i');
+                    const isActive = navLinks.classList.contains('active');
+                    
+                    icon.classList.toggle('fa-bars', !isActive);
+                    icon.classList.toggle('fa-times', isActive);
+                    menuToggle.setAttribute('aria-label', isActive ? 'Fechar menu' : 'Abrir menu');
+                });
+            }
+
+            navLinkItems.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        menuToggle.querySelector('i').classList.remove('fa-times');
+                        menuToggle.querySelector('i').classList.add('fa-bars');
+                        menuToggle.setAttribute('aria-label', 'Abrir menu');
+                    }
+                });
+            });
+
+            // --- Funcionalidade de Animação ao Rolar ---
+            const fadeInElements = document.querySelectorAll('.fade-in');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            fadeInElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
